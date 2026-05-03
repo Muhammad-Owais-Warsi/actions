@@ -17,9 +17,7 @@ actions.register({
     schema: { message: "string" },
 });
 
-app.get("/.well-known/actions.json", (req, res) => {
-    res.json(actions.serveConfig());
-});
+app.get("/.well-known/actions.json", actions.serveConfig());
 
 app.get("/", (req, res) => {
     res.json({
